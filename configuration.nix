@@ -86,6 +86,9 @@
      cage
      kitty
      git
+     wl-clipboard
+
+     psmisc
   ];
 
   environment.variables = {
@@ -123,7 +126,7 @@
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.cage}/bin/cage -s -- sh -c '${pkgs.quickshell}/bin/quickshell -c /etc/greetd > /tmp/quickshell.log 2>&1'";
+        command = "${pkgs.cage}/bin/cage -s -- sh -c '${pkgs.quickshell}/bin/quickshell -c /etc/greetd/quickshell > /tmp/quickshell.log 2>&1'";
         user = "greeter";
       };
     };
@@ -166,5 +169,41 @@
   nix.settings.trusted-users = [ "root" "@wheel" ];
 
   environment.etc."greetd".source = ./greeter;
+
+  boot.resumeDevice = "/dev/disk/by-uuid/34819098-9b4a-4c8a-9274-bfea8f0df233";
+
+  boot.supportedFilesystems = [ "ntfs3" ]; # Change back to ntfs3
+  
+  fileSystems."/mnt/shared" = {
+    device = "/dev/disk/by-uuid/66C27368BA402D04";
+    fsType = "ntfs3"; # Change back to ntfs3
+    options =[ 
+      "rw" 
+      "uid=1000"
+      "gid=100"
+      "dmask=022"
+      "fmask=133"
+      "nofail"
+      "force"                      # Ignores minor Windows metadata flags
+      "noauto"                     
+      "x-systemd.automount"        
+      "x-systemd.idle-timeout=60"  
+    ];
+  };
+  
+  services.openssh = {
+    enable = true;
+    
+    # Require keys for login and disable root login
+    settings = {
+      PermitRootLogin = "no";
+      PasswordAuthentication = true; # Set to true ONLY if you don't have SSH keys yet
+      KbdInteractiveAuthentication = false;
+    };
+  };
+
+  services.ntp.enable = true;
+
+  time.hardwareClockInLocalTime = true;
 }
 
