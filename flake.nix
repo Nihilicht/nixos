@@ -2,11 +2,10 @@
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
   outputs = { self, nixpkgs, ...}: {
-    nixosConfigurations."Nihilicht" = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        ./configuration.nix
-
+        ./hosts/desktop
         ({ ... }: {
           nix.registry.nixpkgs.flake = nixpkgs;
         })
