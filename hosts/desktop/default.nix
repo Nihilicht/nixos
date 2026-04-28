@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -34,4 +34,16 @@
   # on your system were taken. It's NOT the version of your packages.
   # DO NOT CHANGE unless you have read the documentation for it.
   system.stateVersion = "25.11";
+
+  environment.systemPackages = [
+    (pkgs.writeShellScriptBin "nixos-switch" ''
+      ACTION=''${1:-switch}
+      if [[ "$ACTION" =~ ^(switch|boot|test|dry-activate|build|dry-build)$ ]]; then
+        shift
+      else
+        ACTION="switch"
+      fi
+      sudo nixos-rebuild "$ACTION" --flake /etc/nixos#desktop "$@"
+    '')
+  ];
 }
