@@ -1,11 +1,15 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
+let
+  nixosSwitch = pkgs.callPackage ../../pkgs/nixos-switch { };
+in
 {
   imports = [
     ./hardware-configuration.nix      # Hardware scan results
-    ../../modules/core.nix            # Core system & Nix settings
-    ../../modules/services.nix        # GUI & System services
-    ../../modules/users.nix           # User accounts & Software
+    ../../modules/system
+    ../../modules/hardware
+    ../../modules/programs
+    ../../modules/users
   ];
 
   # Location of the swap partition/file for hibernation/resume.
@@ -35,15 +39,9 @@
   # DO NOT CHANGE unless you have read the documentation for it.
   system.stateVersion = "25.11";
 
+  networking.hostName = "nihilicht-sagittarius";
+
   environment.systemPackages = [
-    (pkgs.writeShellScriptBin "nixos-switch" ''
-      ACTION=''${1:-switch}
-      if [[ "$ACTION" =~ ^(switch|boot|test|dry-activate|build|dry-build)$ ]]; then
-        shift
-      else
-        ACTION="switch"
-      fi
-      sudo nixos-rebuild "$ACTION" --flake /etc/nixos#desktop "$@"
-    '')
+    nixosSwitch
   ];
 }
