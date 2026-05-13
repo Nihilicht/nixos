@@ -6,6 +6,7 @@
   programs = {
     git.enable = true;
     fish.enable = true;
+    command-not-found.enable = true;
     
     # Main window manager.
     hyprland = {

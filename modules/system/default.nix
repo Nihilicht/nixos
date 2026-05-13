@@ -32,6 +32,8 @@
       allowedTCPPorts = [ 22 ];   # SSH access from other devices.
       # UDP 5353 is now handled automatically by services.avahi.openFirewall
     };
+
+    nameservers = [ "1.1.1.1" "1.0.0.1" ];
   };
 
   nix = {
@@ -40,6 +42,15 @@
       experimental-features = [ "nix-command" "flakes" ];
       # Allow the user to perform administrative Nix tasks without sudo.
       trusted-users = [ "root" "@wheel" ];
+      # Deduplicate files in the store automatically during builds
+      auto-optimise-store = true; 
+    };
+    # Automatically trigger garbage collection weekly
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      # Keep the last 7 days of generations so you can still roll back if needed
+      options = "--delete-older-than 7d";
     };
   };
 
@@ -63,6 +74,10 @@
       enable = true;
       nssmdns4 = true;    # Allows the desktop to resolve other .local names
       openFirewall = true; # Automatically opens the correct ports
+      
+      ipv4 = true;
+      ipv6 = false; # Stops the constant IP flapping collisions
+
       publish = {
         enable = true;
         addresses = true;
@@ -84,6 +99,8 @@
     
     # Explicitly disable X11 as we are using a Wayland-native setup (Hyprland).
     xserver.enable = false;
+
+    netbird.enable = true;
   };
 
   # Link custom greeter assets to the expected greetd path.
