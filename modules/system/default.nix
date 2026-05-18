@@ -19,7 +19,7 @@
     # Set the local time zone.
     timeZone = "Asia/Manila";
     # Fix dual-boot time conflicts with Windows (which expects local time).
-    hardwareClockInLocalTime = true;
+    #hardwareClockInLocalTime = true;
   };
 
   networking = {
