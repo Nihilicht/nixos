@@ -1,5 +1,7 @@
 {
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  # inputs.nix-index-database.url = "github:nix-community/nix-index-database";
+  # inputs.nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs = { self, nixpkgs, ...}: 
   let
